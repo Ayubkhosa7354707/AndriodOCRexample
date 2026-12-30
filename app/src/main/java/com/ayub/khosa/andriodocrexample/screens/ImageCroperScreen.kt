@@ -2,7 +2,6 @@ package com.ayub.khosa.andriodocrexample.screens
 
 import android.graphics.Bitmap
 import android.net.Uri
-import android.provider.MediaStore
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.PickVisualMediaRequest
 import androidx.activity.result.contract.ActivityResultContracts
@@ -41,7 +40,6 @@ import java.text.SimpleDateFormat
 import java.util.Locale
 
 
-
 @Composable
 fun ImageCroperScreen(modifier: Modifier, viewModel: HomeViewModel) {
 
@@ -69,8 +67,8 @@ fun ImageCroperScreen(modifier: Modifier, viewModel: HomeViewModel) {
                     android.content.Intent.FLAG_GRANT_READ_URI_PERMISSION
                 )
 
-              imageBmp = bitmapFromMediaUri(context, uri)
-                cropedimageBmp =imageBmp
+                imageBmp = bitmapFromMediaUri(context, uri)
+                cropedimageBmp = imageBmp
 //                imageBmp = MediaStore.Images.Media.getBitmap(context.getContentResolver(), uri)
 
                 PrintLogs.printInfo(" " + it.toString())
@@ -100,7 +98,7 @@ fun ImageCroperScreen(modifier: Modifier, viewModel: HomeViewModel) {
                     ActivityResultContracts.PickVisualMedia.ImageOnly
                 )
             )
-            viewModel.toastMessage.value =""
+            viewModel.toastMessage.value = ""
         }) {
             Text("Pick Image")
         }

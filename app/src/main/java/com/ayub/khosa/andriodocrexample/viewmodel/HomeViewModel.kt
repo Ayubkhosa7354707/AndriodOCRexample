@@ -16,7 +16,6 @@ import kotlinx.coroutines.sync.withLock
 import java.io.File
 import javax.inject.Inject
 
-
 @OptIn(kotlinx.coroutines.FlowPreview::class)
 @HiltViewModel
 class HomeViewModel @Inject constructor(
@@ -29,8 +28,6 @@ class HomeViewModel @Inject constructor(
 
     private val ocrMutex = Mutex()
     private var ocr: ImageTextReader? = null
-
-
 
 
     init {
@@ -50,38 +47,38 @@ class HomeViewModel @Inject constructor(
         ocr?.initTesseract("eng")
     }
 
-    fun processImageTessBaseAPI(bitmap: Bitmap?)  =
-    viewModelScope.launch(Dispatchers.IO) {
-        PrintLogs.printInfo(" processImageTessBaseAPI ")
-        try {
+    fun processImageTessBaseAPI(bitmap: Bitmap?) =
+        viewModelScope.launch(Dispatchers.IO) {
+            PrintLogs.printInfo(" processImageTessBaseAPI ")
+            try {
 
-            toastMessage.value = ""+ ocr?.extractText(bitmap)
+                toastMessage.value = "" + ocr?.extractText(bitmap)
 
-        } catch (e: Exception) {
-            e.printStackTrace()
-            PrintLogs.printE("processImage  Exception "+e.message)
+            } catch (e: Exception) {
+                e.printStackTrace()
+                PrintLogs.printE("processImage  Exception " + e.message)
+            }
+
+
         }
-
-
-    }
 
     fun processImageusingMLkit(bitmap: Bitmap?) {
 
         PrintLogs.printInfo(" processImageusingMLkit ")
         try {
-            if(bitmap !=null) {
+            if (bitmap != null) {
                 TextRecognitionHelper.recognizeTextFromBitmap(bitmap, 0, onResult = {
                     toastMessage.value = "" + it
-                    PrintLogs.printInfo(" "+it)
+                    PrintLogs.printInfo(" " + it)
                 })
-            }else{
+            } else {
                 toastMessage.value = "bitmap is empty"
             }
 
 
         } catch (e: Exception) {
             e.printStackTrace()
-            PrintLogs.printE("processImage  Exception "+e.message)
+            PrintLogs.printE("processImage  Exception " + e.message)
         }
 
 

@@ -1,8 +1,6 @@
 package com.ayub.khosa.andriodocrexample.viewmodel
 
 
-
-
 import android.annotation.SuppressLint
 import android.content.Context
 import android.graphics.Bitmap
@@ -25,16 +23,16 @@ object TextRecognitionHelper {
     }
 
     @SuppressLint("SuspiciousIndentation")
-    fun recognizeTextFromBitmap(bitmap: Bitmap, angle : Int, onResult: (String) -> Unit) {
+    fun recognizeTextFromBitmap(bitmap: Bitmap, angle: Int, onResult: (String) -> Unit) {
         val recognizer = TextRecognition.getClient(TextRecognizerOptions.DEFAULT_OPTIONS)
 
-            recognizer.process(bitmap,angle)
-                .addOnSuccessListener { visionText ->
-                    onResult(visionText.text)
-                }
-                .addOnFailureListener { exception ->
-                    onResult("Recognition failed: ${exception.localizedMessage}")
-                }
+        recognizer.process(bitmap, angle)
+            .addOnSuccessListener { visionText ->
+                onResult(visionText.text)
+            }
+            .addOnFailureListener { exception ->
+                onResult("Recognition failed: ${exception.localizedMessage}")
+            }
 
 
     }

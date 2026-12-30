@@ -21,17 +21,19 @@ class ImageTextReader(private val context: Context) {
         if (!tessDataDir.exists()) {
             tessDataDir.mkdirs()
         }
-        PrintLogs.printInfo(" initTesseract  Define the parent directory ")
         // 2. Copy the .traineddata file from assets to internal storage
         val trainedDataFile = File(tessDataDir, "$language.traineddata")
         if (!trainedDataFile.exists()) {
             copyAssetToFile("tessdata/$language.traineddata", trainedDataFile)
         }
-        PrintLogs.printInfo(" initTesseract   Copy the .traineddata file from assets to internal storage ")
         // 3. Initialize TessBaseAPI with the parent directory path
         val api = TessBaseAPI()
-        val isInitialized = api.init(dataPath.absolutePath, language,
-            TessBaseAPI.OEM_LSTM_ONLY)
+        val isInitialized = api.init(
+            dataPath.absolutePath, language,
+            TessBaseAPI.OEM_LSTM_ONLY
+        )
+        PrintLogs.printInfo("TessBaseAPI  language  : " + language)
+        PrintLogs.printInfo("TessBaseAPI  data path : " + dataPath.absolutePath)
 
         if (isInitialized) {
             tessBaseApi = api
@@ -39,7 +41,6 @@ class ImageTextReader(private val context: Context) {
             api.recycle() // Clean up native memory if init fails
         }
 
-        PrintLogs.printInfo(" initTesseract Initialize TessBaseAPI with the parent directory path ")
         return isInitialized
     }
 

@@ -1,7 +1,6 @@
 package com.ayub.khosa.andriodocrexample.utils
 
 
-
 import android.Manifest
 import android.annotation.SuppressLint
 import android.content.ContentValues
@@ -9,7 +8,6 @@ import android.content.Context
 import android.content.Context.CONNECTIVITY_SERVICE
 import android.graphics.Bitmap
 import android.graphics.BitmapFactory
-import android.graphics.drawable.BitmapDrawable
 import android.net.ConnectivityManager
 import android.net.NetworkCapabilities
 import android.net.Uri
@@ -18,17 +16,7 @@ import android.os.Environment
 import android.provider.MediaStore
 import android.widget.Toast
 import androidx.annotation.RequiresPermission
-import coil.Coil
-import coil.request.ImageRequest
-import java.io.File
-import java.io.FileInputStream
-import java.io.FileNotFoundException
-import java.io.FileOutputStream
-import java.io.IOException
 import java.io.InputStream
-import java.io.OutputStream
-import java.net.HttpURLConnection
-import java.net.URL
 
 
 object Utils {
@@ -75,18 +63,13 @@ object Utils {
     }
 
 
-
-
-
-
     fun bitmapFromMediaUri(context: Context, uri: Uri): Bitmap? {
         val resolver = context.contentResolver
-        val  inputStream : InputStream? = resolver.openInputStream(uri)
+        val inputStream: InputStream? = resolver.openInputStream(uri)
         val bitmap = BitmapFactory.decodeStream(inputStream)
         inputStream?.close()
         return bitmap
     }
-
 
 
 }

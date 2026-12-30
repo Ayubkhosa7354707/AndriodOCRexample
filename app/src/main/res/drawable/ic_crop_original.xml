@@ -1,11 +1,10 @@
-<?xml version="1.0" encoding="utf-8"?>
-<!-- Original aspect ratio crop icon -->
+<?xml version="1.0" encoding="utf-8"?><!-- Original aspect ratio crop icon -->
 <vector xmlns:android="http://schemas.android.com/apk/res/android"
     android:width="24dp"
     android:height="24dp"
+    android:tint="#000000"
     android:viewportWidth="24"
-    android:viewportHeight="24"
-    android:tint="#000000">
+    android:viewportHeight="24">
 
     <!-- Outer image border -->
     <path
@@ -14,9 +13,9 @@
 
     <!-- Inner area representing original image ratio -->
     <path
+        android:fillAlpha="0.2"
         android:fillColor="#000000"
-        android:pathData="M7,8h10v8H7z"
-        android:fillAlpha="0.2" />
+        android:pathData="M7,8h10v8H7z" />
 
     <!-- Locked ratio indicator (corner brackets) -->
     <path

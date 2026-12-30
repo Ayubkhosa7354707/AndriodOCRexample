@@ -2,10 +2,10 @@
     <string name="app_name">AndriodOCRexample</string>
     <string name="perform_contrast">Enhance Contrast</string>
     <string name="contrast_summary">Adaptively attempts to expand the contrast to the full dynamic range</string>
-     <string name="un_sharp_masking_summary">Performs Un-sharp masking (edge enhancement) of image</string>
+    <string name="un_sharp_masking_summary">Performs Un-sharp masking (edge enhancement) of image</string>
     <string name="otsu_summary">Performs locally-adaptive Otsu threshold binarization of image</string>
     <string name="deskew_summary">Find the Skew and De-skew the Image</string>
-     <string name="un_sharp_masking">Un-Sharp Masking</string>
+    <string name="un_sharp_masking">Un-Sharp Masking</string>
     <string name="otsu_threshold">OTSU Threshold</string>
     <string name="deskew_image">Deskew Image</string>
     <string name="lbl_crop_1_1">1:1</string>
