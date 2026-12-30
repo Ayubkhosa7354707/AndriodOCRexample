@@ -12,6 +12,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.RectangleShape
 import androidx.compose.ui.unit.dp
 import com.ayub.khosa.andriodocrexample.viewmodel.HomeViewModel
 
@@ -26,10 +27,13 @@ fun MainScreen(modifier: Modifier = Modifier, viewModel: HomeViewModel) {
             .fillMaxWidth(),
         horizontalAlignment = Alignment.CenterHorizontally
     ) {
-        Button(onClick = {
-            isEnabled = !isEnabled
+        Button(
+            onClick = {
+                isEnabled = !isEnabled
 
-        }) {
+            },
+            shape = RectangleShape
+        ) {
             if (isEnabled) {
                 Text("tessBaseApi OCR")
 
