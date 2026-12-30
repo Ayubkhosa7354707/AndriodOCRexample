@@ -22,6 +22,8 @@ class HomeViewModel @Inject constructor(
     @ApplicationContext private val context: Context,
 ) : ViewModel() {
 
+
+    //ok
     var toastMessage = mutableStateOf("")
         private set
 
