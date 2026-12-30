@@ -138,12 +138,12 @@ fun ImageCroperScreen(modifier: Modifier, viewModel: HomeViewModel) {
             Button(onClick = {
                 toastMessage = "Procesing ... "
 
-
+                // processImageusingMLkit
                 viewModel.processImageusingMLkit(cropedimageBmp)
 
 
             }) {
-                Text("Process Image")
+                Text("Process OCR using MLkit")
             }
 
             if (toastMessage.isNotEmpty()) {

@@ -69,7 +69,7 @@ fun ImagePickerScreen(modifier: Modifier = Modifier, viewModel: HomeViewModel) {
 
 
         Text(
-            text = "Andriod OCR Tesseract ",
+            text = "Andriod OCR TessBaseAPI ",
             color = Color.Blue,
             fontSize = 22.sp,
             fontWeight = FontWeight.Bold,
@@ -103,10 +103,9 @@ fun ImagePickerScreen(modifier: Modifier = Modifier, viewModel: HomeViewModel) {
 
                 Button(onClick = {
 
-                    viewModel.processImage(imageBmp)
-//                viewModel.processImageusingMLkit(imageBmp)
+                    viewModel.processImageTessBaseAPI(imageBmp)
                 }) {
-                    Text("Process Image")
+                    Text("Process OCR TessBaseAPI")
                 }
 
 

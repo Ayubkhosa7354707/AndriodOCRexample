@@ -1,22 +1,12 @@
 package com.ayub.khosa.andriodocrexample.viewmodel
 
-import android.annotation.SuppressLint
 import android.content.Context
 import android.graphics.Bitmap
-import android.graphics.BitmapFactory
-import android.graphics.ImageDecoder
-import android.net.Uri
-import android.provider.MediaStore
 import androidx.compose.runtime.mutableStateOf
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.ayub.khosa.andriodocrexample.engine.ImageTextReader
 import com.ayub.khosa.andriodocrexample.utils.PrintLogs
-import com.googlecode.leptonica.android.Convert
-import com.googlecode.leptonica.android.Pix
-import com.googlecode.leptonica.android.ReadFile
-import com.googlecode.leptonica.android.Rotate
-import com.googlecode.leptonica.android.Skew
 import dagger.hilt.android.lifecycle.HiltViewModel
 import dagger.hilt.android.qualifiers.ApplicationContext
 import kotlinx.coroutines.Dispatchers
@@ -24,8 +14,6 @@ import kotlinx.coroutines.launch
 import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
 import java.io.File
-import java.io.FileDescriptor
-import java.io.IOException
 import javax.inject.Inject
 
 
@@ -62,31 +50,9 @@ class HomeViewModel @Inject constructor(
         ocr?.initTesseract("eng")
     }
 
-
-
-
-
-
-
-
-
-//    private fun preparePix(bitmap: Bitmap?): Pix {
-//        val copy = bitmap?.copy(Bitmap.Config.ARGB_8888, true)
-//        val originalPix = ReadFile.readBitmap(copy)
-//        val pix = Convert.convertTo8(originalPix)
-//        originalPix.recycle()
-//        copy?.recycle()
-//        return pix
-//    }
-//
-//    private fun rotateToCorrectSkew(pix: Pix): Pix {
-//        val skewAngle = Skew.findSkew(pix)
-//        return Rotate.rotate(pix, skewAngle)
-//    }
-
-    fun processImage(bitmap: Bitmap?)  =
+    fun processImageTessBaseAPI(bitmap: Bitmap?)  =
     viewModelScope.launch(Dispatchers.IO) {
-
+        PrintLogs.printInfo(" processImageTessBaseAPI ")
         try {
 
             toastMessage.value = ""+ ocr?.extractText(bitmap)
@@ -100,14 +66,14 @@ class HomeViewModel @Inject constructor(
     }
 
     fun processImageusingMLkit(bitmap: Bitmap?) {
+
+        PrintLogs.printInfo(" processImageusingMLkit ")
         try {
             if(bitmap !=null) {
                 TextRecognitionHelper.recognizeTextFromBitmap(bitmap, 0, onResult = {
                     toastMessage.value = "" + it
                     PrintLogs.printInfo(" "+it)
                 })
-
-
             }else{
                 toastMessage.value = "bitmap is empty"
             }

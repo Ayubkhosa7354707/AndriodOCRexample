@@ -41,8 +41,11 @@ fun MainScreen(modifier: Modifier = Modifier, viewModel: HomeViewModel) {
 
         }
         if (isEnabled) {
-            // tessBaseApi
-            ImagePickerScreen(modifier = modifier, viewModel)
+            // TessBaseAPI
+//            ImagePickerScreen(modifier = modifier, viewModel)
+            // processImageusingMLkit
+            ImageCroperScreen(modifier = modifier, viewModel)
+
         } else {
             // processImageusingMLkit
             ImageCroperScreen(modifier = modifier, viewModel)
