@@ -26,6 +26,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.RectangleShape
 import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.font.FontStyle
@@ -92,7 +93,8 @@ fun ImagePickerScreen(modifier: Modifier = Modifier, viewModel: HomeViewModel) {
                 )
             )
             viewModel.toastMessage.value = ""
-        }) {
+        },
+            shape = RectangleShape) {
             Text("Pick Image")
         }
 
@@ -113,7 +115,8 @@ fun ImagePickerScreen(modifier: Modifier = Modifier, viewModel: HomeViewModel) {
             Button(onClick = {
 
                 viewModel.processImageTessBaseAPI(imageBmp)
-            }) {
+            },
+                shape = RectangleShape) {
                 Text("Process OCR TessBaseAPI")
             }
 

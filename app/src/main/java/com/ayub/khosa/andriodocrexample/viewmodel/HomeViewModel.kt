@@ -23,7 +23,6 @@ class HomeViewModel @Inject constructor(
 ) : ViewModel() {
 
 
-// ok
     var toastMessage = mutableStateOf("")
         private set
 

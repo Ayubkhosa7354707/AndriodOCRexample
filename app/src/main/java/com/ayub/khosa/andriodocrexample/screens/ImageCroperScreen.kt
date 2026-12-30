@@ -2,9 +2,11 @@ package com.ayub.khosa.andriodocrexample.screens
 
 import android.graphics.Bitmap
 import android.net.Uri
+import android.os.Build
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.PickVisualMediaRequest
 import androidx.activity.result.contract.ActivityResultContracts
+import androidx.annotation.RequiresApi
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Column
@@ -25,6 +27,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.RectangleShape
 import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.font.FontStyle
@@ -40,6 +43,7 @@ import java.text.SimpleDateFormat
 import java.util.Locale
 
 
+@RequiresApi(Build.VERSION_CODES.KITKAT)
 @Composable
 fun ImageCroperScreen(modifier: Modifier, viewModel: HomeViewModel) {
 
@@ -99,7 +103,8 @@ fun ImageCroperScreen(modifier: Modifier, viewModel: HomeViewModel) {
                 )
             )
             viewModel.toastMessage.value = ""
-        }) {
+        },
+            shape = RectangleShape) {
             Text("Pick Image")
         }
         Spacer(modifier = Modifier.height(10.dp))
@@ -140,7 +145,8 @@ fun ImageCroperScreen(modifier: Modifier, viewModel: HomeViewModel) {
                 viewModel.processImageusingMLkit(cropedimageBmp)
 
 
-            }) {
+            },
+                shape = RectangleShape) {
                 Text("Process OCR using MLkit")
             }
 
